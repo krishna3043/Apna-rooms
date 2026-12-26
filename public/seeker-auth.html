@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Seeker Login & Registration | Apna Rooms</title>
+  <meta name="description" content="Sign up or log in as a room seeker to find rooms and view verified owner contact details on Apna Rooms." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1><i class="fa-solid fa-magnifying-glass-location"></i> Room Seeker Portal</h1>
+        <p>Find rooms near your preferred location and contact owners directly</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab" id="loginTab">Login</button>
+        <button type="button" class="auth-tab active" id="registerTab">Register</button>
+      </div>
+
+      <div class="auth-body">
+        <div id="authAlert" class="alert"></div>
+
+        <!-- Seeker Login Form -->
+        <form id="loginForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <i class="fa-solid fa-right-to-bracket"></i> Login & Search Rooms
+          </button>
+          <p class="form-hint" style="margin-top:0.75rem;text-align:center;">
+            Demo Seeker: <code>aman@apnarooms.in</code> / <code>password123</code>
+          </p>
+        </form>
+
+        <!-- Seeker Registration Form -->
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+            <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Contact Number <span class="req">*</span></label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="10-digit number" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regCity">City <span class="req">*</span></label>
+              <input type="text" id="regCity" class="form-control" placeholder="e.g. Bengaluru" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPreferredLocation">Preferred Location <span class="req">*</span></label>
+            <input type="text" id="regPreferredLocation" class="form-control" placeholder="e.g. Koramangala, Sector 62" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-accent btn-block btn-lg">
+            <i class="fa-solid fa-user-plus"></i> Register & Explore Rooms
+          </button>
+        </form>
+
+        <div class="auth-switch-hint">
+          Want to list a room on rent? <a href="/owner-auth.html?mode=register">Go to Room Owner Portal</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footerHolder"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => initAuthPage('seeker'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Details | Apna Rooms</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <main class="container details-container">
+    <div id="detailsLoader" class="loader-wrap">
+      <div class="spinner"></div>
+      <span>Loading room details...</span>
+    </div>
+
+    <div id="detailsContent" style="display:none;">
+      <div class="details-top-bar">
+        <div>
+          <a href="/search.html" class="btn btn-ghost btn-sm" style="margin-bottom:0.65rem;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Search
+          </a>
+          <h1 id="detailHeading" style="font-size:clamp(1.4rem,2.6vw,2rem);color:var(--primary-dark);"></h1>
+          <div class="room-location" style="font-size:0.98rem;margin-top:0.25rem;">
+            <i class="fa-solid fa-location-dot" style="color:var(--accent);"></i>
+            <span id="detailSubLocation"></span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.85rem;font-weight:800;color:var(--primary-dark);">
+            <span id="detailRent"></span>
+            <span style="font-size:0.95rem;font-weight:500;color:var(--text-muted);">/ month</span>
+          </div>
+          <span id="detailStatusBadge" class="badge badge-available">Available</span>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <!-- Left Column: Gallery, Video, Specs, Map -->
+        <div>
+          <div class="gallery-main">
+            <img id="galleryMainImg" src="" alt="Room Photo" />
+            <button type="button" class="gallery-nav-btn prev" id="galleryPrev" aria-label="Previous photo">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="gallery-nav-btn next" id="galleryNext" aria-label="Next photo">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <div id="galleryThumbs" class="gallery-thumbs"></div>
+
+          <div class="details-card" id="videoCard" style="display:none;margin-top:1.25rem;">
+            <h2><i class="fa-solid fa-video"></i> Room Video Tour</h2>
+            <video id="roomVideoPlayer" controls style="width:100%;max-height:420px;border-radius:10px;background:#000;"></video>
+          </div>
+
+          <div class="details-card" style="margin-top:1.25rem;">
+            <h2><i class="fa-solid fa-list-check"></i> Complete Room Information</h2>
+            <div class="specs-grid" id="specsGrid"></div>
+            <div style="margin-top:1rem;">
+              <div class="spec-label">Complete Address</div>
+              <p id="fullAddress" style="font-weight:600;margin-top:0.2rem;"></p>
+            </div>
+            <div style="margin-top:1rem;">
+              <div class="spec-label">Description</div>
+              <p id="roomDescription" style="color:var(--text-muted);margin-top:0.2rem;"></p>
+            </div>
+          </div>
+
+          <div class="details-card">
+            <h2><i class="fa-solid fa-star"></i> Facilities</h2>
+            <div id="facilitiesWrap" class="facility-chips"></div>
+          </div>
+
+          <div class="details-card">
+            <h2><i class="fa-solid fa-map-location-dot"></i> Room Location on Map</h2>
+            <div id="detailsMap" class="map-box" style="height:320px;"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Owner Contact Card -->
+        <aside>
+          <div class="details-card" style="position:sticky;top:92px;">
+            <h2><i class="fa-solid fa-user-tie"></i> Owner Information</h2>
+            <div class="spec-item" style="margin-bottom:1rem;">
+              <div class="spec-label">Owner Name</div>
+              <div class="spec-value" id="ownerNameDisplay"></div>
+            </div>
+
+            <div id="contactArea"></div>
+
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="contactOwnerBtn">
+                <i class="fa-solid fa-address-card"></i> Contact Owner
+              </button>
+              <a href="#" class="btn btn-accent btn-block btn-lg" id="callOwnerBtn">
+                <i class="fa-solid fa-phone"></i> Call Owner
+              </a>
+              <a href="/search.html" class="btn btn-ghost btn-block">
+                <i class="fa-solid fa-arrow-left"></i> Back to Search
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Contact Room Owner</h3>
+        <button class="modal-close" id="closeContactModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="contactModalBody"></div>
+    </div>
+  </div>
+
+  <div id="footerHolder"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/room-details.js"></script>
+</body>
+</html>

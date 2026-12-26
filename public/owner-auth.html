@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Owner Login & Registration | Apna Rooms</title>
+  <meta name="description" content="Register or log in as a room owner on Apna Rooms to publish and manage your rental rooms." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header owner-theme">
+        <h1><i class="fa-solid fa-user-tie"></i> Room Owner Portal</h1>
+        <p>List your rooms and manage inquiries from one dashboard</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab" id="loginTab">Login</button>
+        <button type="button" class="auth-tab active" id="registerTab">Register</button>
+      </div>
+
+      <div class="auth-body">
+        <div id="authAlert" class="alert"></div>
+
+        <!-- Owner Login Form -->
+        <form id="loginForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="owner@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <i class="fa-solid fa-right-to-bracket"></i> Login to Owner Dashboard
+          </button>
+          <p class="form-hint" style="margin-top:0.75rem;text-align:center;">
+            Demo Owner: <code>rajesh@apnarooms.in</code> / <code>password123</code>
+          </p>
+        </form>
+
+        <!-- Owner Registration Form -->
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+            <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="owner@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-accent btn-block btn-lg">
+            <i class="fa-solid fa-user-plus"></i> Create Owner Account
+          </button>
+        </form>
+
+        <div class="auth-switch-hint">
+          Looking for a room instead? <a href="/seeker-auth.html?mode=register">Go to Room Seeker Portal</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footerHolder"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => initAuthPage('owner'));
+  </script>
+</body>
+</html>

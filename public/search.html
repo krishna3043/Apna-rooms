@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Available Rooms | Apna Rooms</title>
+  <meta name="description" content="Browse and filter available rental rooms, 1 BHK, 2 BHK, RK, PG, and shared rooms on Apna Rooms." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <!-- Sticky Search & Sort Bar -->
+  <div class="search-sticky-bar">
+    <div class="container search-top-controls">
+      <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" id="mobileFilterBtn">
+        <i class="fa-solid fa-sliders"></i> Filters
+      </button>
+      <input type="text" id="searchInput" class="form-control" placeholder="Search by location, landmark, city, area, or room type..." />
+      <select id="sortSelect" class="form-control" style="max-width:230px;">
+        <option value="newest">Sort: Newest Rooms First</option>
+        <option value="price_asc">Sort: Low Price to High Price</option>
+        <option value="price_desc">Sort: High Price to Low Price</option>
+      </select>
+      <button type="button" class="btn btn-accent" id="topSearchBtn">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </div>
+  </div>
+
+  <main class="container search-layout">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar" id="filterSidebar">
+      <h2><i class="fa-solid fa-filter"></i> Filter Rooms</h2>
+
+      <div class="filter-section">
+        <h3>Location</h3>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label class="form-label" for="filterCity">City</label>
+          <input type="text" id="filterCity" list="cityDatalist" class="form-control" placeholder="e.g. Delhi, Bengaluru" />
+          <datalist id="cityDatalist"></datalist>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filterArea">Area / Locality</label>
+          <input type="text" id="filterArea" list="areaDatalist" class="form-control" placeholder="e.g. Sector 62, Koramangala" />
+          <datalist id="areaDatalist"></datalist>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>Monthly Rent (₹)</h3>
+        <div class="range-inputs">
+          <input type="number" id="minRent" class="form-control" placeholder="Min ₹" min="0" />
+          <input type="number" id="maxRent" class="form-control" placeholder="Max ₹" min="0" />
+        </div>
+        <input type="range" id="priceSlider" class="price-slider" min="2000" max="60000" step="500" value="60000" />
+        <div class="price-slider-label">
+          <span>₹2,000</span>
+          <span>Up to <strong id="sliderValueLabel">₹60,000</strong></span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3>Room Type</h3>
+        <select id="filterRoomType" class="form-control">
+          <option value="">All Room Types</option>
+          <option value="Single Room">Single Room</option>
+          <option value="RK">RK</option>
+          <option value="1 BHK">1 BHK</option>
+          <option value="2 BHK">2 BHK</option>
+          <option value="3 BHK">3 BHK</option>
+          <option value="4 BHK">4 BHK</option>
+          <option value="PG">PG</option>
+          <option value="Shared Room">Shared Room</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <h3>Additional Filters</h3>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label class="form-label" for="filterElectricity">Electricity Bill</label>
+          <select id="filterElectricity" class="form-control">
+            <option value="">Any</option>
+            <option value="Included in Rent">Electricity Included</option>
+            <option value="Separate">Electricity Separate</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label class="form-label" for="filterIndependent">Independent Room</label>
+          <select id="filterIndependent" class="form-control">
+            <option value="">Any</option>
+            <option value="Yes">Independent Room Only</option>
+            <option value="No">Non-Independent</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label class="form-label" for="filterBathroom">Attached Bathroom</label>
+          <select id="filterBathroom" class="form-control">
+            <option value="">Any</option>
+            <option value="Yes">Attached Bathroom</option>
+            <option value="No">Common Bathroom</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filterFurnishing">Furnishing</label>
+          <select id="filterFurnishing" class="form-control">
+            <option value="">Any</option>
+            <option value="Furnished">Furnished</option>
+            <option value="Unfurnished">Unfurnished</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.55rem;">
+        <button type="button" class="btn btn-primary btn-block" id="applyFiltersBtn">
+          <i class="fa-solid fa-check"></i> Apply Filters
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="clearFiltersBtn">
+          <i class="fa-solid fa-rotate-left"></i> Clear All Filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- Results Area -->
+    <section>
+      <div class="results-header">
+        <h1>Available Rooms</h1>
+        <span class="results-count" id="resultsCount">Loading...</span>
+      </div>
+
+      <div id="noMatchBanner" class="no-match-banner" style="display:none;"></div>
+
+      <div id="searchLoader" class="loader-wrap">
+        <div class="spinner"></div>
+        <span>Finding the best rooms for you...</span>
+      </div>
+
+      <div id="roomsGrid" class="rooms-grid"></div>
+
+      <!-- Explore More Rooms Section -->
+      <div class="explore-section">
+        <h2><i class="fa-solid fa-compass" style="color:var(--accent);"></i> Explore More Rooms</h2>
+        <div id="exploreGrid" class="rooms-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerHolder"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

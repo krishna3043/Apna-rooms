@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Rooms — Find Your Room, Feel at Home.</title>
+  <meta name="description" content="Find verified rooms, 1 BHK, 2 BHK, RK, PG, and shared spaces near your preferred location with Apna Rooms." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i> Trusted Indian Room Rental Marketplace
+        </div>
+        <h1>Find Your Room, Feel at Home.</h1>
+        <p class="hero-subtitle">
+          Discover verified Single Rooms, RK, 1/2/3 BHK flats, PGs, and shared rooms directly from property owners across India.
+        </p>
+
+        <form class="hero-search-form" id="heroSearchForm">
+          <div class="hero-search-input-wrap">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="heroLocationInput" placeholder="Search city, area, or locality (e.g. Koramangala, Noida, Pune)..." />
+          </div>
+          <button type="submit" class="btn btn-accent btn-lg">
+            <i class="fa-solid fa-magnifying-glass"></i> Search Rooms
+          </button>
+        </form>
+
+        <!-- Two Large Clickable Role Cards -->
+        <div class="hero-cards">
+          <a href="/seeker-auth.html?mode=register" class="role-choice-card seeker" id="rentRoomCard">
+            <div class="role-choice-icon"><i class="fa-solid fa-key"></i></div>
+            <h2>I Want to Rent a Room</h2>
+            <p>Find rooms near your preferred location with smart filters, photos, videos, and interactive maps.</p>
+            <span class="role-choice-cta">Register as Room Seeker <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="/owner-auth.html?mode=register" class="role-choice-card owner" id="giveRoomCard">
+            <div class="role-choice-icon"><i class="fa-solid fa-house-medical"></i></div>
+            <h2>I Want to Give a Room on Rent</h2>
+            <p>List your room in minutes with photos, video tours, exact map pin, and a dedicated owner dashboard.</p>
+            <span class="role-choice-cta">Register as Room Owner <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Apna Rooms -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Apna Rooms?</h2>
+          <p>Built to make finding and listing rental rooms simple, transparent, and hassle-free.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>Interactive Map Locations</h3>
+            <p>Pin exact room locations using OpenStreetMap so seekers know distance to metro, offices, and colleges.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon orange"><i class="fa-solid fa-photo-film"></i></div>
+            <h3>Real Photos & Video Tours</h3>
+            <p>Preview complete room galleries and video walkthroughs before scheduling a visit.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3>Smart Price & Amenity Filters</h3>
+            <p>Filter by rent range, room type, electricity bill terms, furnishing, and attached bathroom.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon orange"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3>Dedicated Owner Dashboard</h3>
+            <p>Manage multiple listings, update rent or location, change media, and toggle availability anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Cities -->
+    <section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explore Popular Cities</h2>
+          <p>Jump straight into available rooms in top rental hubs.</p>
+        </div>
+        <div class="cities-strip">
+          <a href="/search.html?city=Delhi" class="city-chip"><i class="fa-solid fa-location-dot"></i> Delhi</a>
+          <a href="/search.html?city=Noida" class="city-chip"><i class="fa-solid fa-location-dot"></i> Noida</a>
+          <a href="/search.html?city=Bengaluru" class="city-chip"><i class="fa-solid fa-location-dot"></i> Bengaluru</a>
+          <a href="/search.html?city=Pune" class="city-chip"><i class="fa-solid fa-location-dot"></i> Pune</a>
+          <a href="/search.html?city=Mumbai" class="city-chip"><i class="fa-solid fa-location-dot"></i> Mumbai</a>
+          <a href="/search.html?city=Jaipur" class="city-chip"><i class="fa-solid fa-location-dot"></i> Jaipur</a>
+          <a href="/search.html?city=Hyderabad" class="city-chip"><i class="fa-solid fa-location-dot"></i> Hyderabad</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerHolder"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('home');
+      renderFooter();
+
+      document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('heroLocationInput').value.trim();
+        window.location.href = q ? `/search.html?location=${encodeURIComponent(q)}` : '/search.html';
+      });
+    });
+  </script>
+</body>
+</html>

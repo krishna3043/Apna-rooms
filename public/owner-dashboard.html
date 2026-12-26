@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard | Apna Rooms</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-profile">
+        <div class="name" id="sidebarOwnerName">Room Owner</div>
+        <div class="email" id="sidebarOwnerEmail">Loading...</div>
+      </div>
+      <button type="button" class="sidebar-nav-btn active" data-filter="all">
+        <i class="fa-solid fa-layer-group"></i> My Listed Rooms
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-filter="Available">
+        <i class="fa-solid fa-circle-check"></i> Available Rooms
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-filter="Rented">
+        <i class="fa-solid fa-handshake"></i> Rented Rooms
+      </button>
+      <a href="/add-room.html" class="sidebar-nav-btn add-btn">
+        <i class="fa-solid fa-plus-circle"></i> Add New Room
+      </a>
+      <button type="button" class="sidebar-nav-btn logout-btn" id="sidebarLogoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <h1 style="font-size:1.7rem;color:var(--primary-dark);">Owner Dashboard</h1>
+          <p style="color:var(--text-muted);font-size:0.93rem;">Manage your properties, pricing, media, and availability.</p>
+        </div>
+        <a href="/add-room.html" class="btn btn-accent">
+          <i class="fa-solid fa-plus"></i> Add New Room
+        </a>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-building"></i></div>
+          <div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Rooms</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-door-open"></i></div>
+          <div>
+            <div class="stat-value" id="statAvailable">0</div>
+            <div class="stat-label">Available Rooms</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-handshake"></i></div>
+          <div>
+            <div class="stat-value" id="statRented">0</div>
+            <div class="stat-label">Rented Rooms</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardLoader" class="loader-wrap">
+        <div class="spinner"></div>
+        <span>Loading your listed rooms...</span>
+      </div>
+
+      <div id="ownerRoomsGrid" class="owner-rooms-grid"></div>
+    </main>
+  </div>
+
+  <!-- Update Rent Modal -->
+  <div class="modal-overlay" id="rentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Update Monthly Rent</h3>
+        <button class="modal-close" data-close-modal="rentModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="rentForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="quickRentInput">New Monthly Rent (₹)</label>
+            <input type="number" id="quickRentInput" class="form-control" min="500" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="rentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Rent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Location Modal -->
+  <div class="modal-overlay" id="locationModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3>Update Room Location</h3>
+        <button class="modal-close" data-close-modal="locationModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="locationForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Room Location</label>
+              <input type="text" id="locRoomLocation" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" id="locCity" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Area / Locality</label>
+              <input type="text" id="locArea" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Coordinates</label>
+              <div style="display:flex;gap:0.4rem;">
+                <input type="text" id="locLat" class="form-control" readonly />
+                <input type="text" id="locLng" class="form-control" readonly />
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Complete Address</label>
+              <input type="text" id="locAddress" class="form-control" required />
+            </div>
+          </div>
+          <p class="form-hint" style="margin:0.75rem 0 0.4rem;">Click or drag marker to update coordinates:</p>
+          <div id="modalLocMap" class="map-box" style="height:260px;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="locationModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Location</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Photos & Videos Modal -->
+  <div class="modal-overlay" id="mediaModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3>Manage Photos & Video</h3>
+        <button class="modal-close" data-close-modal="mediaModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="existingMediaList" style="margin-bottom:1.25rem;"></div>
+        <form id="mediaUploadForm" style="border-top:1px solid var(--border);padding-top:1rem;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Add More Photos (JPG/PNG/WEBP, max 5MB)</label>
+              <input type="file" id="modalPhotoInput" class="form-control" accept="image/jpeg,image/png,image/webp" multiple />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload / Replace Room Video (max 50MB)</label>
+              <input type="file" id="modalVideoInput" class="form-control" accept="video/mp4,video/webm,video/quicktime" />
+            </div>
+          </div>
+          <div style="margin-top:0.85rem;text-align:right;">
+            <button type="submit" class="btn btn-accent btn-sm"><i class="fa-solid fa-upload"></i> Upload Media</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Confirm Delete</h3>
+        <button class="modal-close" data-close-modal="deleteModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to permanently delete this room listing and all uploaded photos/videos? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+          <i class="fa-solid fa-trash"></i> Yes, Delete Room
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/owner-dashboard.js"></script>
+</body>
+</html>

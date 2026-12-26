@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Room | Apna Rooms</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbarHolder"></div>
+
+  <main class="container" style="padding:2rem 1.25rem 4rem;max-width:960px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+      <div>
+        <h1 id="pageTitle" style="font-size:1.75rem;color:var(--primary-dark);">Add New Room Listing</h1>
+        <p style="color:var(--text-muted);font-size:0.93rem;">Fields marked with * are mandatory. Additional details are optional.</p>
+      </div>
+      <a href="/owner-dashboard.html" class="btn btn-ghost btn-sm">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+      </a>
+    </div>
+
+    <div id="formAlert" class="alert"></div>
+
+    <form id="roomForm">
+      <!-- Essential Room Information -->
+      <section class="form-card">
+        <div class="form-card-title">
+          <i class="fa-solid fa-circle-info"></i> Room Information
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="ownerName">Owner Name <span class="req">*</span></label>
+            <input type="text" id="ownerName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactNumber">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="contactNumber" class="form-control" maxlength="10" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="roomLocation">Room Location / Landmark <span class="req">*</span></label>
+            <input type="text" id="roomLocation" class="form-control" placeholder="e.g. Near Metro Gate 2, Sector 62" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="city">City <span class="req">*</span></label>
+            <input type="text" id="city" class="form-control" placeholder="e.g. Noida" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="area">Area / Locality <span class="req">*</span></label>
+            <input type="text" id="area" class="form-control" placeholder="e.g. Sector 62" required />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="address">Complete Address <span class="req">*</span></label>
+            <textarea id="address" class="form-control" rows="2" placeholder="House / Flat No., Street, Landmark, PIN Code" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="roomType">Room Type <span class="req">*</span></label>
+            <select id="roomType" class="form-control" required>
+              <option value="">Select Room Type</option>
+              <option value="Single Room">Single Room</option>
+              <option value="RK">RK</option>
+              <option value="1 BHK">1 BHK</option>
+              <option value="2 BHK">2 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="4 BHK">4 BHK</option>
+              <option value="PG">PG</option>
+              <option value="Shared Room">Shared Room</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="monthlyRent">Monthly Rent (₹) <span class="req">*</span></label>
+            <input type="number" id="monthlyRent" class="form-control" min="500" placeholder="e.g. 12000" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Map Location Picker -->
+      <section class="form-card">
+        <div class="form-card-title">
+          <i class="fa-solid fa-map-location-dot"></i> Select Exact Location on Map <span class="req">*</span>
+        </div>
+        <div class="map-toolbar">
+          <input type="text" id="mapSearchInput" class="form-control" placeholder="Search area on OpenStreetMap (e.g. Koramangala Bengaluru)" />
+          <button type="button" class="btn btn-primary btn-sm" id="findOnMapBtn">
+            <i class="fa-solid fa-magnifying-glass"></i> Find on Map
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="useMyLocationBtn">
+            <i class="fa-solid fa-crosshairs"></i> Use Current Location
+          </button>
+        </div>
+        <div id="pickerMap" class="map-box"></div>
+        <input type="hidden" id="latitude" required />
+        <input type="hidden" id="longitude" required />
+        <div class="coords-badge-row">
+          <span class="coords-badge" id="latBadge">Lat: --</span>
+          <span class="coords-badge" id="lngBadge">Lng: --</span>
+          <span>Click anywhere on the map or drag the marker to auto-detect latitude & longitude.</span>
+        </div>
+      </section>
+
+      <!-- Optional Additional Information -->
+      <section class="form-card">
+        <div class="form-card-title">
+          <i class="fa-solid fa-sliders"></i> Additional Information
+          <span class="optional-tag">Optional</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="electricityBill">Electricity Bill</label>
+            <select id="electricityBill" class="form-control">
+              <option value="Included in Rent">Included in Rent</option>
+              <option value="Separate">Separate</option>
+            </select>
+          </div>
+          <div class="form-group" id="electricityUnitGroup" style="display:none;">
+            <label class="form-label" for="electricityPricePerUnit">Electricity Price per Unit (₹)</label>
+            <input type="number" id="electricityPricePerUnit" class="form-control" min="0" step="0.5" placeholder="e.g. 8" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="independentRoom">Independent Room</label>
+            <select id="independentRoom" class="form-control">
+              <option value="">Not specified</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="attachedBathroom">Attached Bathroom</label>
+            <select id="attachedBathroom" class="form-control">
+              <option value="">Not specified</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kitchen">Kitchen</label>
+            <select id="kitchen" class="form-control">
+              <option value="">Not specified</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="furnishing">Furnishing Status</label>
+            <select id="furnishing" class="form-control">
+              <option value="">Not specified</option>
+              <option value="Furnished">Furnished</option>
+              <option value="Unfurnished">Unfurnished</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:1.15rem;">
+          <label class="form-label">Additional Facilities</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Wi-Fi" /> Wi-Fi</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="AC" /> AC</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Parking" /> Parking</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Power Backup" /> Power Backup</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="RO Water" /> RO Water</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Water Supply 24x7" /> Water 24x7</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="CCTV Security" /> CCTV Security</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Balcony" /> Balcony</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Lift" /> Lift</label>
+            <label class="checkbox-pill"><input type="checkbox" name="facilities" value="Geyser" /> Geyser</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customFacilities">Other Facilities (comma-separated)</label>
+          <input type="text" id="customFacilities" class="form-control" placeholder="e.g. Terrace Access, Study Table, Gym" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description">Room Description</label>
+          <textarea id="description" class="form-control" rows="4" placeholder="Describe nearby metro, market, rules, ventilation, ideal tenants, etc."></textarea>
+        </div>
+      </section>
+
+      <!-- Room Photo & Video Upload -->
+      <section class="form-card">
+        <div class="form-card-title">
+          <i class="fa-solid fa-photo-film"></i> Room Photos & Video Upload
+        </div>
+        <div id="existingMediaNote" class="alert alert-success" style="display:none;"></div>
+
+        <label class="form-label">Upload Multiple Room Photos (Max 10 photos, 5MB each)</label>
+        <label class="upload-dropzone" for="photoInput" style="display:block;margin-bottom:0.5rem;">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <div style="font-weight:700;">Click to select room photos</div>
+          <div class="form-hint">JPG, PNG, or WEBP. Click "Set Main" on any preview to choose the cover thumbnail.</div>
+        </label>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+        <div id="photoPreviewGrid" class="media-preview-grid"></div>
+
+        <div style="margin-top:1.5rem;">
+          <label class="form-label">Upload a Room Video (Optional, Max 50MB)</label>
+          <label class="upload-dropzone" for="videoInput" style="display:block;padding:1.25rem;">
+            <i class="fa-solid fa-video"></i>
+            <div style="font-weight:700;">Click to upload a room walkthrough video</div>
+            <div class="form-hint">MP4, WEBM, MOV, or OGG</div>
+          </label>
+          <input type="file" id="videoInput" accept="video/mp4,video/webm,video/quicktime,video/ogg" hidden />
+          <div id="videoPreviewWrap"></div>
+        </div>
+      </section>
+
+      <div style="display:flex;gap:0.85rem;justify-content:flex-end;flex-wrap:wrap;">
+        <a href="/owner-dashboard.html" class="btn btn-ghost btn-lg">Cancel</a>
+        <button type="submit" id="publishBtn" class="btn btn-accent btn-lg">
+          <i class="fa-solid fa-paper-plane"></i> Publish Room
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <div id="footerHolder"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/add-room.js"></script>
+</body>
+</html>
